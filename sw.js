@@ -1,7 +1,7 @@
 // Guarda o app no celular para funcionar sem internet na academia.
-const VERSAO="ficha-forte-v3";
+const VERSAO="ficha-forte-v4";
 const ARQUIVOS=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png",
-  "img/abdutor.jpg","img/flexao.jpg","img/anim-supino.webp","img/puxador.jpg","img/anim-elevacao.webp","img/anim-extensao.webp","img/anim-leg.webp","img/anim-panturrilha.webp","img/anim-prancha.webp"];
+  "img/abdutor.jpg","img/flexao.jpg","img/anim-supino.webp","img/anim-puxador.webp","img/anim-elevacao.webp","img/anim-extensao.webp","img/anim-leg.webp","img/anim-panturrilha.webp","img/anim-prancha.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQUIVOS)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSAO).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
