@@ -8,7 +8,7 @@ markup=proto[proto.index('</style>')+8:proto.index('<script>')]
 script=proto[proto.index('<script>')+8:]
 part1=script[:script.index('const state={')]
 icon=script[script.index('const ICON='):script.index('function ilusSupino')]
-imgs=script[script.index('EX.supino.img='):script.index('function resumo(')]
+imgs=script[re.search(r'\nEX\.\w+\.img=',script).start():script.index('function resumo(')]
 body=script[script.index('// Mapa anatômico'):script.index('const V={')].replace('state.lado','ui.lado')
 extra_css='''
 .app{padding-top:calc(18px + env(safe-area-inset-top,0px))}
@@ -21,6 +21,7 @@ ul.histo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;g
 ul.histo li{display:flex;gap:12px;font-size:.88rem}ul.histo b{color:var(--red);min-width:44px}
 .btn[disabled]{opacity:.4}
 label.btn{cursor:pointer}
+.photo.light img{max-height:340px;width:auto;margin:0 auto}
 '''
 html=f'''<!doctype html>
 <html lang="pt-BR">

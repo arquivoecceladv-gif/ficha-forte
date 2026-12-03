@@ -186,6 +186,7 @@ ul.histo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;g
 ul.histo li{display:flex;gap:12px;font-size:.88rem}ul.histo b{color:var(--red);min-width:44px}
 .btn[disabled]{opacity:.4}
 label.btn{cursor:pointer}
+.photo.light img{max-height:340px;width:auto;margin:0 auto}
 
 </style>
 </head>
@@ -278,17 +279,20 @@ const ICON={
 };
 
 
-EX.supino.img={src:"img/supino-ref.jpg",labels:[],light:true};
-EX.leg.img={src:"img/leg.jpg",labels:[],light:true,nota:"Na posição final da imagem os joelhos quase travam. Pare um pouco antes de esticar totalmente as pernas, mantendo os joelhos levemente dobrados."};
+
 EX.abdutor.img={src:"img/abdutor.jpg",labels:[],light:true,nota:"A imagem está invertida: o início é a da direita (pernas fechadas) e o final é a da esquerda (pernas abertas). O músculo principal é o glúteo médio, na lateral do quadril, que quase não aparece nessa vista de frente; veja o mapa abaixo."};
-EX.elevacao.img={src:"img/elevacao.jpg",labels:[],light:true};
-EX.extensao.img={src:"img/extensao.jpg",labels:[],light:true};
-EX.panturrilha.img={src:"img/panturrilha.jpg",labels:[],light:true,nota:"A imagem mostra a versão com halteres no degrau; na máquina o movimento é o mesmo, com os ombros sob as almofadas. Na posição inicial, deixe os calcanhares descerem abaixo do degrau para alongar bem a panturrilha."};
 EX.flexao.img={src:"img/flexao.jpg",labels:[],light:true,nota:"Nesta máquina o rolo fica apoiado no peito e as mãos só seguram para dar apoio. Em máquinas com alças acima dos ombros o movimento é o mesmo: quem enrola o tronco é o abdômen."};
-EX.puxador.img={src:"img/puxador.jpg",labels:[],light:true};
+EX.supino.img={src:"img/anim-supino.webp",labels:[],light:true};
+EX.puxador.img={src:"img/anim-puxador.webp",labels:[],light:true};
+EX.elevacao.img={src:"img/anim-elevacao.webp",labels:[],light:true};
+EX.rosca.img={src:"img/anim-rosca.webp",labels:[],light:true};
+EX.extensao.img={src:"img/anim-extensao.webp",labels:[],light:true};
+EX.leg.img={src:"img/anim-leg.webp",labels:[],light:true};
+EX.panturrilha.img={src:"img/anim-panturrilha.webp",labels:[],light:true};
+EX.prancha.img={src:"img/anim-prancha.webp",labels:[],light:true};
 function imgBlock(e){const L=e.img.labels.map(([t,tx,ty,ax,ay,pri,an])=>{const w=t.length*19,ex=an==="end"?tx-w:tx+w,nx=Math.abs(ax-tx)<Math.abs(ax-ex)?tx:ex;
   return `<line x1="${tx}" y1="${ty+12}" x2="${ex}" y2="${ty+12}" stroke="#fff" stroke-width="2.5"/><line x1="${nx}" y1="${ty+12}" x2="${ax}" y2="${ay}" stroke="#fff" stroke-width="2.5"/><circle cx="${ax}" cy="${ay}" r="7" fill="#fff"/><text x="${tx}" y="${ty}" text-anchor="${an}" class="pl${pri?"":" s"}">${t}</text>`}).join("");
-  return `<div class="photo${e.img.light?" light":""}"><img src="${e.img.src}" alt="${e.nome}: posição inicial e final"><svg viewBox="0 0 1376 768" aria-hidden="true">${L}</svg></div>${e.img.nota?`<div class="nota"><b>Atenção</b> ${e.img.nota}</div>`:""}`}
+  return `<div class="photo${e.img.light?" light":""}"><img src="${e.img.src}" alt="${e.nome}: como executar"><svg viewBox="0 0 1376 768" aria-hidden="true">${L}</svg></div>${e.img.nota?`<div class="nota"><b>Atenção</b> ${e.img.nota}</div>`:""}`}
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
 function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 
